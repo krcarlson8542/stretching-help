@@ -69,6 +69,8 @@ function showExercise() {
     next.disabled = true;
 
     return;
+    
+  
   }
 
 
@@ -115,6 +117,7 @@ function showExercise() {
   next.textContent =
     current === total - 1 ? "Finish" : "Next";
 
+setupTimer();
 }
 
 
@@ -153,7 +156,6 @@ function restartRoutine() {
   current = 0;
   showExercise();
 
-  setupTimer();
 
   // ==================================================
 // EXERCISE TIMER
