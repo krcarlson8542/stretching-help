@@ -335,8 +335,6 @@ function resetTimer() {
   document.getElementById("timerStatus").textContent = "Ready";
 }
 
-}
-
 
 // ------------------------------------------
 // INITIALIZATION
