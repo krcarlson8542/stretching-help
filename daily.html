@@ -70,6 +70,14 @@
         <p>Position: ${ex.position}</p>
         <p>Repetitions: ${ex.repetitions}</p>
         <p>Hold: ${ex.holdSeconds} seconds</p>
+
+        <h3>Instructions</h3>
+
+        <ol>
+          ${ex.instructions.map(step =>
+            `<li>${step}</li>`
+          ).join("")}
+        </ol>
       `;
 
       list.appendChild(card);
