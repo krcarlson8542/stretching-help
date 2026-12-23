@@ -23,6 +23,24 @@
 
   <div class="exercise" id="exerciseCard"></div>
 
+  <!-- Exercise timer -->
+  <div id="timerSection" style="display: none;">
+  <h2 id="timerDisplay">00:00</h2>
+  <p id="timerStatus">Ready</p>
+
+  <button id="timerButton" onclick="startTimer()">
+    Start Timer
+  </button>
+
+  <button id="pauseButton" onclick="pauseTimer()" style="display: none;">
+    Pause
+  </button>
+
+  <button id="resetTimerButton" onclick="resetTimer()" style="display: none;">
+    Reset
+  </button>
+</div>
+
   <div class="navigation">
 
     <button class="back"
