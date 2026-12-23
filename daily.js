@@ -84,8 +84,14 @@ function showExercise() {
 
   // Display exercise information
 
-  card.innerHTML = `
+    card.innerHTML = `
     <h2>${ex.name}</h2>
+
+    ${ex.photo ? `
+      <div class="exercise-photo">
+        <img src="${ex.photo}" alt="${ex.name}">
+      </div>
+    ` : ""}
 
     <p>Position: ${ex.position}</p>
 
