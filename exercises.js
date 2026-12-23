@@ -13,7 +13,7 @@ const exercises = {
     ],
     repetitions: 10,
     holdSeconds: 3,
-    photo: "chin-tuck.png"
+    photo: "images/chin-tuck.png"
   },
 
   headTurns: {
