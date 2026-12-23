@@ -33,6 +33,7 @@ const exercises = {
   lateralNeckStretch: {
     name: "Lateral Neck Stretch",
     position: "Seated",
+    sides: ["Left", "Right"],
     instructions: [
       "Sit upright with your shoulders relaxed.",
       "Gently tilt your left ear toward your left shoulder.",
