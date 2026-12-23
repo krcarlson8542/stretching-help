@@ -119,3 +119,28 @@ button:disabled {
     height: 100%;
     object-fit: contain;
 }
+
+/* ==========================================
+   ROUTINE SELECTOR
+   ========================================== */
+
+.routine-selector {
+  margin: 15px 0;
+}
+
+.routine-selector label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.routine-selector select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  box-sizing: border-box;
+}

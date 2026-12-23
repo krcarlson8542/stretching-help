@@ -15,6 +15,29 @@
 
   <h1>Daily Full Body</h1>
 
+<!-- DAILY ROUTINE SELECTION -->
+
+<div class="routine-selector">
+
+  <label for="routineSelect">
+    Choose Routine
+  </label>
+
+  <select id="routineSelect"
+          onchange="changeRoutine(this.value)">
+
+    <option value="full">
+      Full Daily - 18 exercises
+    </option>
+
+    <option value="quick">
+      Quick Daily - 10 exercises
+    </option>
+
+  </select>
+
+</div>
+
   <p id="progressText"></p>
 
   <div class="progress">

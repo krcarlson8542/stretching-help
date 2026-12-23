@@ -59,6 +59,36 @@ const routines = {
 let activeRoutine = "full";
 let routine = routines[activeRoutine];
 
+// ------------------------------------------
+// CHANGE ACTIVE ROUTINE
+// Selects a routine and starts it from
+// the beginning.
+// ------------------------------------------
+
+function changeRoutine(routineName) {
+
+  // Verify that the selected routine exists
+
+  if (!Object.hasOwn(routines, routineName)) {
+    return;
+  }
+
+  // Stop any running timer
+
+  stopTimerInterval();
+
+  // Select the new routine
+
+  activeRoutine = routineName;
+  routine = routines[activeRoutine];
+
+  // Return to the first exercise
+
+  current = 0;
+
+  showExercise();
+}
+
 
 // ------------------------------------------
 // CURRENT EXERCISE
