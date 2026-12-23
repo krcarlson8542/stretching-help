@@ -30,6 +30,9 @@ let current = 0;
 
 function showExercise() {
 
+  stopTimerInterval();
+    document.getElementById("timerSection").style.display = "none";
+
   const card =
     document.getElementById("exerciseCard");
 
