@@ -156,6 +156,7 @@ function restartRoutine() {
   current = 0;
   showExercise();
 
+}  // end restartRoutine()
 
   // ==================================================
 // EXERCISE TIMER
