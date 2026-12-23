@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
+
   <title>Daily Full Body</title>
 
   <style>
@@ -23,14 +24,58 @@
     .exercise {
       background: white;
       border-radius: 12px;
-      padding: 16px;
-      margin: 12px 0;
+      padding: 20px;
+      margin: 15px 0;
       box-shadow: 0 2px 5px #0002;
     }
 
-    .back {
-      display: inline-block;
+    .progress {
+      background: #d5e0d8;
+      border-radius: 10px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      background: #388557;
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .navigation {
+      display: flex;
+      gap: 10px;
       margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .next {
+      background: #388557;
+      color: white;
+    }
+
+    .back, .skip {
+      background: #dce5df;
+      color: #24352b;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .home {
+      display: inline-block;
+      margin-top: 25px;
       color: #276749;
     }
   </style>
@@ -40,18 +85,42 @@
 
   <h1>Daily Full Body</h1>
 
-  <p>Exercise Library Test</p>
+  <p id="progressText"></p>
 
-  <div id="exerciseList"></div>
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
 
-  <a class="back" href="index.html">
+  <div class="exercise" id="exerciseCard"></div>
+
+  <div class="navigation">
+
+    <button class="back"
+            id="backButton"
+            onclick="previousExercise()">
+      Back
+    </button>
+
+    <button class="skip"
+            onclick="nextExercise()">
+      Skip
+    </button>
+
+    <button class="next"
+            id="nextButton"
+            onclick="nextExercise()">
+      Next
+    </button>
+
+  </div>
+
+  <a class="home" href="index.html">
     ← Back to Home
   </a>
 
   <script src="exercises.js"></script>
 
   <script>
-    const list = document.getElementById("exerciseList");
 
     const routine = [
       "chinTucks",
@@ -59,16 +128,59 @@
       "lateralNeckStretch"
     ];
 
-    routine.forEach((id, index) => {
-      const ex = exercises[id];
+    let current = 0;
 
-      const card = document.createElement("div");
-      card.className = "exercise";
+    function showExercise() {
+
+      const card =
+        document.getElementById("exerciseCard");
+
+      const progress =
+        document.getElementById("progressText");
+
+      const bar =
+        document.getElementById("progressBar");
+
+      const back =
+        document.getElementById("backButton");
+
+      const next =
+        document.getElementById("nextButton");
+
+      const total = routine.length;
+
+      if (current >= total) {
+
+        card.innerHTML = `
+          <h2>Routine Complete!</h2>
+          <p>You've reached the end
+             of the routine.</p>
+          <button class="next"
+                  onclick="restartRoutine()">
+            Start Again
+          </button>
+        `;
+
+        progress.textContent =
+          "Routine complete";
+
+        bar.style.width = "100%";
+
+        back.disabled = false;
+        next.disabled = true;
+
+        return;
+      }
+
+      const ex = exercises[routine[current]];
 
       card.innerHTML = `
-        <h2>${index + 1}. ${ex.name}</h2>
+        <h2>${ex.name}</h2>
+
         <p>Position: ${ex.position}</p>
+
         <p>Repetitions: ${ex.repetitions}</p>
+
         <p>Hold: ${ex.holdSeconds} seconds</p>
 
         <h3>Instructions</h3>
@@ -80,8 +192,44 @@
         </ol>
       `;
 
-      list.appendChild(card);
-    });
+      progress.textContent =
+        `Exercise ${current + 1} of ${total}`;
+
+      bar.style.width =
+        `${((current + 1) / total) * 100}%`;
+
+      back.disabled = current === 0;
+
+      next.disabled = false;
+
+      next.textContent =
+        current === total - 1 ? "Finish" : "Next";
+    }
+
+    function nextExercise() {
+
+      if (current < routine.length) {
+        current++;
+        showExercise();
+      }
+    }
+
+    function previousExercise() {
+
+      if (current > 0) {
+        current--;
+        showExercise();
+      }
+    }
+
+    function restartRoutine() {
+
+      current = 0;
+      showExercise();
+    }
+
+    showExercise();
+
   </script>
 
 </body>
