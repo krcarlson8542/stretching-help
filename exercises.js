@@ -42,7 +42,7 @@ const exercises = {
     ],
     repetitions: 2,
     holdSeconds: 15,
-    photo: "images/lateral-neck-stretch.png"
+    photo: "images/neck-lateral-stretch.png"
   }
 
 };
