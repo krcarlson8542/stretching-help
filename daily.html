@@ -1,95 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily Full Body</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f4f8;
-            color: #243447;
-            max-width: 600px;
-            margin: auto;
-            padding: 20px;
-        }
-        h1 {
-            text-align: center;
-            color: #245b78;
-        }
-        .exercise {
-            background: white;
-            border: 1px solid #ccd6df;
-            border-radius: 12px;
-            padding: 20px;
-            margin: 15px 0;
-        }
-        .exercise h2 {
-            color: #245b78;
-            margin-top: 0;
-        }
-        .details {
-            font-weight: bold;
-            color: #456b48;
-        }
-        .back {
-            display: block;
-            text-align: center;
-            background: #245b78;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            padding: 15px;
-            margin: 20px 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Daily Full Body</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+      background: #f4f7f5;
+      color: #24352b;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .exercise {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      box-shadow: 0 2px 5px #0002;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #276749;
+    }
+  </style>
 </head>
+
 <body>
 
-    <h1>Daily Full Body</h1>
+  <h1>Daily Full Body</h1>
 
-    <p>Move slowly, breathe normally, and never force a stretch.</p>
+  <p>Exercise Library Test</p>
 
-    <div class="exercise">
-        <h2>1. Shoulder Rolls</h2>
-        <p class="details">10 forward, 10 backward</p>
-        <p>Relax your arms at your sides. Gently roll your
-        shoulders forward, then backward.</p>
-    </div>
+  <div id="exerciseList"></div>
 
-    <div class="exercise">
-        <h2>2. Chest Stretch</h2>
-        <p class="details">Hold 15 seconds, repeat twice</p>
-        <p>Stand upright and gently draw your shoulders
-        back, opening your chest without arching your back.</p>
-    </div>
+  <a class="back" href="index.html">
+    ← Back to Home
+  </a>
 
-    <div class="exercise">
-        <h2>3. Standing Calf Stretch</h2>
-        <p class="details">Hold 20 seconds per leg</p>
-        <p>Place your hands against a wall. Step one foot
-        backward and keep that heel on the floor.
-        Gently lean forward.</p>
-    </div>
+  <script src="exercises.js"></script>
 
-    <div class="exercise">
-        <h2>4. Seated Hamstring Stretch</h2>
-        <p class="details">Hold 20 seconds per leg</p>
-        <p>Sit near the edge of a sturdy chair.
-        Extend one leg with your heel on the floor.
-        Keeping your back straight, lean forward slightly.</p>
-    </div>
+  <script>
+    const list = document.getElementById("exerciseList");
 
-    <div class="exercise">
-        <h2>5. Wrist and Hand Stretch</h2>
-        <p class="details">Hold 15 seconds per hand</p>
-        <p>Extend one arm with your palm facing downward.
-        Gently bend the wrist using your other hand.
-        Repeat on the opposite side.</p>
-    </div>
+    const routine = [
+      "chinTucks",
+      "headTurns",
+      "lateralNeckStretch"
+    ];
 
-    <a href="index.html" class="back">Back to Home</a>
+    routine.forEach((id, index) => {
+      const ex = exercises[id];
+
+      const card = document.createElement("div");
+      card.className = "exercise";
+
+      card.innerHTML = `
+        <h2>${index + 1}. ${ex.name}</h2>
+        <p>Position: ${ex.position}</p>
+        <p>Repetitions: ${ex.repetitions}</p>
+        <p>Hold: ${ex.holdSeconds} seconds</p>
+      `;
+
+      list.appendChild(card);
+    });
+  </script>
 
 </body>
 </html>
