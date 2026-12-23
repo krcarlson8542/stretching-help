@@ -153,6 +153,186 @@ function restartRoutine() {
   current = 0;
   showExercise();
 
+  setupTimer();
+
+  // ==================================================
+// EXERCISE TIMER
+// Handles timed stretches, including left/right sides.
+// Timers never start or advance automatically.
+// ==================================================
+
+let timerInterval = null;
+let timerRemaining = 0;
+let timerEndTime = 0;
+let timerRunning = false;
+let timerSideIndex = 0;
+let timerComplete = false;
+
+// Update the timer display
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerRemaining / 60);
+  const seconds = timerRemaining % 60;
+
+  document.getElementById("timerDisplay").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+// Stop the interval without changing the remaining time
+function stopTimerInterval() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+}
+
+// Prepare the timer for the current exercise
+function setupTimer() {
+  stopTimerInterval();
+
+  const exercise = exercises[routine[current]];
+  const timerSection = document.getElementById("timerSection");
+  const timerButton = document.getElementById("timerButton");
+  const pauseButton = document.getElementById("pauseButton");
+  const resetButton = document.getElementById("resetTimerButton");
+  const status = document.getElementById("timerStatus");
+
+  // Only show a timer for longer stretches
+  if (!exercise.holdSeconds || exercise.holdSeconds < 10) {
+    timerSection.style.display = "none";
+    return;
+  }
+
+  timerSection.style.display = "block";
+
+  timerSideIndex = 0;
+  timerComplete = false;
+  timerRemaining = exercise.holdSeconds;
+
+  timerButton.disabled = false;
+  timerButton.textContent = exercise.sides
+    ? "Start " + exercise.sides[0]
+    : "Start Timer";
+
+  pauseButton.style.display = "none";
+  resetButton.style.display = "none";
+
+  status.textContent = "Ready";
+  updateTimerDisplay();
+}
+
+// Start or resume the timer
+function startTimer() {
+  if (timerRunning || timerComplete) return;
+
+  const exercise = exercises[routine[current]];
+
+  if (!timerRemaining) {
+    timerRemaining = exercise.holdSeconds;
+  }
+
+  timerRunning = true;
+  timerEndTime = Date.now() + timerRemaining * 1000;
+
+  document.getElementById("timerButton").disabled = true;
+  document.getElementById("pauseButton").style.display = "inline-block";
+  document.getElementById("pauseButton").textContent = "Pause";
+  document.getElementById("resetTimerButton").style.display = "inline-block";
+
+  document.getElementById("timerStatus").textContent =
+    exercise.sides
+      ? exercise.sides[timerSideIndex] + " side"
+      : "Stretching";
+
+  timerInterval = setInterval(updateTimer, 200);
+}
+
+// Update the countdown
+function updateTimer() {
+  timerRemaining = Math.max(
+    0,
+    Math.ceil((timerEndTime - Date.now()) / 1000)
+  );
+
+  updateTimerDisplay();
+
+  if (timerRemaining <= 0) {
+    stopTimerInterval();
+    completeTimerSide();
+  }
+}
+
+// Handle completion of one side or the whole exercise
+function completeTimerSide() {
+  const exercise = exercises[routine[current]];
+
+  document.getElementById("pauseButton").style.display = "none";
+
+  if (exercise.sides && timerSideIndex < exercise.sides.length - 1) {
+    timerSideIndex++;
+    timerRemaining = exercise.holdSeconds;
+
+    document.getElementById("timerStatus").textContent =
+      exercise.sides[timerSideIndex - 1] + " complete!";
+
+    document.getElementById("timerButton").textContent =
+      "Start " + exercise.sides[timerSideIndex];
+
+    document.getElementById("timerButton").disabled = false;
+  } else {
+    timerComplete = true;
+
+    document.getElementById("timerStatus").textContent =
+      "Stretch complete!";
+
+    document.getElementById("timerButton").textContent =
+      "Complete";
+
+    document.getElementById("timerButton").disabled = true;
+  }
+
+  updateTimerDisplay();
+}
+
+// Pause the countdown
+function pauseTimer() {
+  if (!timerRunning) return;
+
+  timerRemaining = Math.max(
+    0,
+    Math.ceil((timerEndTime - Date.now()) / 1000)
+  );
+
+  stopTimerInterval();
+  updateTimerDisplay();
+
+  document.getElementById("pauseButton").style.display = "none";
+  document.getElementById("timerButton").disabled = false;
+  document.getElementById("timerButton").textContent = "Resume";
+  document.getElementById("timerStatus").textContent = "Paused";
+}
+
+// Reset the current side's timer
+function resetTimer() {
+  const exercise = exercises[routine[current]];
+
+  stopTimerInterval();
+
+  timerRemaining = exercise.holdSeconds;
+  timerComplete = false;
+
+  updateTimerDisplay();
+
+  document.getElementById("timerButton").disabled = false;
+  document.getElementById("timerButton").textContent =
+    exercise.sides
+      ? "Start " + exercise.sides[timerSideIndex]
+      : "Start Timer";
+
+  document.getElementById("pauseButton").style.display = "none";
+  document.getElementById("resetTimerButton").style.display = "none";
+  document.getElementById("timerStatus").textContent = "Ready";
+}
+
 }
 
 
