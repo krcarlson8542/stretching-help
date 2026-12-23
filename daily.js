@@ -4,15 +4,60 @@
 
 
 // ------------------------------------------
-// ROUTINE DEFINITION
-// List of exercises in the order performed
+// ROUTINE DEFINITIONS
+// Lists of exercises in the order performed
 // ------------------------------------------
 
-const routine = [
-  "chinTucks",
-  "headTurns",
-  "lateralNeckStretch"
-];
+const routines = {
+
+  // Full Daily Routine - 18 exercises
+
+  full: [
+    "chinTucks",
+    "headTurns",
+    "lateralNeckStretch",
+    "shoulderRolls",
+    "shoulderBladeSqueezes",
+    "seatedChestOpening",
+    "seatedUpperBackStretch",
+    "wristFlexorStretch",
+    "wristExtensorStretch",
+    "fingerHandMobility",
+    "seatedTrunkRotation",
+    "seatedPelvicTilt",
+    "seatedSingleKneeToChest",
+    "standingHipFlexorStretch",
+    "seatedHamstringStretch",
+    "standingCalfStretch",
+    "seatedAnkleCircles",
+    "standingQuadricepsStretch"
+  ],
+
+  // Quick Daily Routine - 10 exercises
+
+  quick: [
+    "chinTucks",
+    "headTurns",
+    "seatedChestOpening",
+    "seatedUpperBackStretch",
+    "fingerHandMobility",
+    "seatedTrunkRotation",
+    "seatedPelvicTilt",
+    "seatedSingleKneeToChest",
+    "seatedHamstringStretch",
+    "standingCalfStretch"
+  ]
+
+};
+
+
+// ------------------------------------------
+// ACTIVE ROUTINE
+// Defaults to the Full Daily routine
+// ------------------------------------------
+
+let activeRoutine = "full";
+let routine = routines[activeRoutine];
 
 
 // ------------------------------------------
